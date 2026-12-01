@@ -58,3 +58,19 @@ function amis_teater_luna_footer(): void {
 	);
 }
 add_action( 'wp_footer', 'amis_teater_luna_footer' );
+
+/**
+ * Immagini più leggere: le versioni ridimensionate delle foto JPEG e PNG
+ * caricate nella Libreria media vengono salvate in WebP.
+ * L'originale caricato resta com'è. Se il server non sa scrivere WebP,
+ * WordPress continua da solo a usare il formato originale.
+ *
+ * @param array $formats Formato di partenza => formato di uscita.
+ * @return array
+ */
+function amis_teater_immagini_webp( array $formats ): array {
+	$formats['image/jpeg'] = 'image/webp';
+	$formats['image/png']  = 'image/webp';
+	return $formats;
+}
+add_filter( 'image_editor_output_format', 'amis_teater_immagini_webp' );
