@@ -1,0 +1,253 @@
+@font-face {
+  font-family: 'Londrina Solid';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/londrina-solid-latin-300-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Londrina Solid';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/londrina-solid-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Londrina Solid';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('fonts/londrina-solid-latin-900-normal.woff2') format('woff2');
+}
+
+  :root {
+    --sipario: #a02c2c;      /* rosso del logo */
+    --sipario-ombra: #6e1717;
+    --sipario-luce: #b8403c;
+    --luna: #ffcc00;          /* giallo della luna */
+    --carta: #fbf3e4;         /* inchiostro chiaro */
+    --carta-tenue: #f1d6cc;   /* testo secondario, tinto dal rosso */
+    --palco: #2a0d0b;
+    --lavanda: #e3d7f4;
+    --menta: #afe9dd;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--sipario);
+    color: var(--carta);
+    font-family: 'Londrina Solid', 'Arial Rounded MT Bold', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--luna); color: var(--palco); }
+
+  /* Il sipario: pieghe verticali disegnate in CSS */
+  .sipario {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(90deg,
+        var(--sipario-ombra) 0px,
+        var(--sipario) 28px,
+        var(--sipario-luce) 52px,
+        var(--sipario) 76px,
+        var(--sipario-ombra) 110px);
+    transform-origin: top center;
+    animation: respiro 9s ease-in-out infinite alternate;
+  }
+  /* Luce di scena: un cono caldo dall'alto */
+  .sipario::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 55% 60% at 50% 42%, rgba(255, 214, 140, .28), rgba(255, 214, 140, 0) 70%);
+  }
+  @keyframes respiro { to { transform: scaleX(1.012) skewX(-0.3deg); } }
+
+  /* Mantovana in alto: la bordura del sipario */
+  .mantovana {
+    position: fixed; top: 0; left: 0; right: 0; height: 3.25rem; z-index: 3;
+    background: var(--sipario-ombra);
+    box-shadow: 0 10px 24px rgba(30, 5, 5, .45);
+  }
+  .mantovana::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -0.75rem; height: 0.75rem;
+    background: radial-gradient(circle at 50% 0, var(--sipario-ombra) 0.7rem, transparent 0.72rem) 0 0 / 1.5rem 0.75rem repeat-x;
+  }
+
+  main {
+    position: relative; z-index: 2;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 5.5rem 1rem 1.5rem;
+  }
+  .scena {
+    align-self: center;
+    justify-self: center;
+    text-align: center;
+    width: min(100%, 64rem);
+  }
+
+  /* Logotipo ricostruito in testo: AMÍS · del · TEÀTER */
+  h1.logo {
+    margin: 0;
+    font-weight: 900;
+    line-height: .9;
+    letter-spacing: -0.01em;
+    font-size: clamp(3.2rem, 17.5vw, 9.5rem);
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.06em;
+    text-shadow: 0 6px 18px rgba(40, 6, 6, .35);
+  }
+  .logo .del-wrap {
+    position: relative;
+    display: inline-block;
+    width: 0.42em;
+    height: 0.86em;
+  }
+  .logo .del {
+    position: absolute; left: 50%; bottom: 0;
+    transform: translateX(-50%) rotate(-90deg) translateX(50%);
+    transform-origin: center;
+    font-size: 0.34em;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--carta);
+  }
+  .sottotitolo {
+    margin: 0.9rem 0 0;
+    font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+    font-weight: 400;
+    color: var(--carta-tenue);
+    letter-spacing: 0.02em;
+  }
+
+  /* La luna appesa al filo, sopra il "del" */
+  .luna {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    margin-bottom: 0.08em;
+    width: 0.5em;
+    /* come nel logo: il filo non è legato sulla punta ma più all'interno, sul dorso
+       del corno alto (28% della larghezza). Lì sta anche il perno dell'oscillazione,
+       e lì va allineato sopra il "del" */
+    --aggancio: 28%;
+    transform-origin: var(--aggancio) 0;
+    translate: calc(var(--aggancio) * -1) 0;
+    cursor: grab;
+    touch-action: none;
+    z-index: 4;
+  }
+  .luna .filo {
+    display: block;
+    width: 2px; margin-left: calc(var(--aggancio) - 1px);
+    height: calc(100vh);
+    background: linear-gradient(180deg, rgba(251,243,228,0) 0%, rgba(251,243,228,.75) 40%, rgba(251,243,228,.9) 100%);
+  }
+  /* proporzioni dell'originale: nel logo la luna è scalata 0.0972 × 0.1014 */
+  .luna svg { display: block; width: 100%; height: auto; aspect-ratio: 0.09721 / 0.10144; overflow: visible; filter: drop-shadow(0 6px 10px rgba(30, 5, 5, .45));
+    /* in quel punto il bordo della luna è il 3,7% più in basso della cima: il filo ci arriva sopra */
+    margin-top: -3.9%; }
+  .luna:focus-visible { outline: none; }
+  .luna:focus-visible svg { filter: drop-shadow(0 0 0.12em var(--carta)); }
+  .luna-hint {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+
+  /* Coming soon */
+  .annuncio {
+    margin: clamp(2.5rem, 7vw, 4.5rem) auto 0;
+    max-width: 38rem;
+  }
+  .annuncio h2 {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    line-height: 1;
+    color: var(--luna);
+    text-shadow: 0 4px 14px rgba(40, 6, 6, .3);
+  }
+  .annuncio p {
+    margin: 1.1rem auto 0;
+    max-width: 30ch;
+    font-size: clamp(1.25rem, 3vw, 1.7rem);
+    line-height: 1.3;
+    font-weight: 300;
+    text-wrap: balance;
+  }
+
+  .contatti {
+    list-style: none; margin: 2rem 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem;
+  }
+  .contatti a {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    padding: 0.6rem 1.1rem 0.6rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(42, 13, 11, .32);
+    box-shadow: inset 0 0 0 1.5px rgba(251, 243, 228, .35);
+    color: var(--carta);
+    font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+    font-weight: 400;
+    text-decoration: none;
+    transition: background .5s var(--ease-out), box-shadow .5s var(--ease-out), color .5s var(--ease-out), transform .5s var(--ease-out);
+  }
+  .contatti a:hover {
+    background: var(--luna); color: var(--palco);
+    box-shadow: inset 0 0 0 1.5px var(--luna), 0 8px 20px rgba(30, 5, 5, .35);
+    transform: translateY(-2px);
+  }
+  .contatti a:active { transform: translateY(0) scale(.98); }
+  .contatti a:focus-visible { outline: 3px solid var(--luna); outline-offset: 3px; }
+  .contatti svg {
+    width: 1.25em; height: 1.25em; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .contatti svg .pieno { fill: currentColor; stroke: none; }
+
+  /* Il bordo del palcoscenico */
+  footer {
+    position: relative; z-index: 2;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--carta-tenue);
+    letter-spacing: 0.03em;
+  }
+  .ribalta {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 3.4rem; z-index: 1;
+    background: linear-gradient(180deg, #3d1410, var(--palco));
+    border-top: 2px solid rgba(255, 204, 0, .35);
+  }
+  .ribalta::before { /* luci di ribalta */
+    content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px;
+    background: radial-gradient(circle, var(--luna) 0 2px, transparent 3px) 0 0 / 3.5rem 2px repeat-x;
+    filter: drop-shadow(0 -6px 6px rgba(255, 204, 0, .65));
+  }
+  footer { padding-top: 1.5rem; }
+
+  /* Entrata: un solo momento, la luna scende dal graticcio */
+  @media (prefers-reduced-motion: no-preference) {
+    .luna { animation: cala 1.8s var(--ease-out) 0.3s both; }
+    .scena .logo, .sottotitolo, .annuncio { animation: luce 1.4s var(--ease-out) both; }
+    .sottotitolo { animation-delay: .15s; }
+    .annuncio { animation-delay: .9s; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sipario { animation: none; }
+  }
+  @keyframes cala { from { transform: translateY(-60vh); } to { transform: translateY(0); } }
+  @keyframes luce { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+
+  @media (max-width: 480px) {
+    main { padding-top: 6rem; }
+    .ribalta { height: 2.6rem; }
+  }
