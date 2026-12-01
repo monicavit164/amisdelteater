@@ -1,0 +1,57 @@
+/*
+Theme Name:        Amis del Teàter
+Theme URI:         https://www.amisdelteater.org
+Description:       Tema figlio di Ollie per l'associazione culturale Amis del Teàter: sfondi sabbia, accento rosso sipario, titoli in Londrina Solid e testi in Readex Pro.
+Author:            Amis del Teàter
+Template:          ollie
+Version:           1.0.0
+Requires at least: 6.6
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       amis-teater
+*/
+
+/* Lo stile è tutto in theme.json. Qui solo i dettagli che theme.json non copre. */
+
+::selection {
+	background: var(--wp--preset--color--luna);
+	color: var(--wp--preset--color--palco);
+}
+
+a {
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1.5px;
+}
+
+:where(a, button, input, select, textarea, .wp-element-button):focus-visible {
+	outline: 3px solid var(--wp--preset--color--luna);
+	outline-offset: 3px;
+}
+
+.wp-element-button,
+.wp-block-button__link {
+	transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wp-element-button:active,
+.wp-block-button__link:active {
+	transform: scale(0.98);
+}
+
+/* Logo nell'intestazione: misura costante, più piccolo su telefono */
+.amis-logo img {
+	height: 78px;
+	width: auto;
+}
+
+@media (max-width: 781px) {
+	.amis-logo img {
+		height: 54px;
+	}
+}
+
+.amis-logo-piede img {
+	height: 72px;
+	width: auto;
+}

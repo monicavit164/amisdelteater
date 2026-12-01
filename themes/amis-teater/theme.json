@@ -1,0 +1,319 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "primary",
+					"name": "Rosso sipario",
+					"color": "#a02c2c"
+				},
+				{
+					"slug": "primary-accent",
+					"name": "Rosso chiaro",
+					"color": "#f3dfda"
+				},
+				{
+					"slug": "primary-alt",
+					"name": "Lavanda",
+					"color": "#e3d7f4"
+				},
+				{
+					"slug": "primary-alt-accent",
+					"name": "Palco",
+					"color": "#2a0d0b"
+				},
+				{
+					"slug": "main",
+					"name": "Inchiostro",
+					"color": "#1d1f25"
+				},
+				{
+					"slug": "main-accent",
+					"name": "Sabbia scura",
+					"color": "#d9d1c9"
+				},
+				{
+					"slug": "base",
+					"name": "Sabbia",
+					"color": "#f2efeb"
+				},
+				{
+					"slug": "secondary",
+					"name": "Testo secondario",
+					"color": "#57514c"
+				},
+				{
+					"slug": "tertiary",
+					"name": "Sabbia 2",
+					"color": "#e8e2dc"
+				},
+				{
+					"slug": "border-light",
+					"name": "Bordo chiaro",
+					"color": "#ddd5ce"
+				},
+				{
+					"slug": "border-dark",
+					"name": "Bordo scuro",
+					"color": "#4e4843"
+				},
+				{
+					"slug": "sipario-scuro",
+					"name": "Rosso sipario scuro",
+					"color": "#7f2020"
+				},
+				{
+					"slug": "luna",
+					"name": "Giallo luna",
+					"color": "#ffcc00"
+				},
+				{
+					"slug": "menta",
+					"name": "Menta",
+					"color": "#afe9dd"
+				},
+				{
+					"slug": "ruggine",
+					"name": "Ruggine",
+					"color": "#aa4400"
+				},
+				{
+					"slug": "palco",
+					"name": "Palco",
+					"color": "#2a0d0b"
+				},
+				{
+					"slug": "carta",
+					"name": "Carta",
+					"color": "#fbf3e4"
+				},
+				{
+					"slug": "bianco",
+					"name": "Bianco",
+					"color": "#ffffff"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "740px",
+			"wideSize": "1040px"
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "primary",
+					"name": "Readex Pro",
+					"fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Readex Pro",
+							"fontStyle": "normal",
+							"fontWeight": "300",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/readex-pro-latin-300-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Readex Pro",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/readex-pro-latin-400-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Readex Pro",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/readex-pro-latin-500-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Readex Pro",
+							"fontStyle": "normal",
+							"fontWeight": "600",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/readex-pro-latin-600-normal.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "display",
+					"name": "Londrina Solid",
+					"fontFamily": "\"Londrina Solid\", \"Readex Pro\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Londrina Solid",
+							"fontStyle": "normal",
+							"fontWeight": "300",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/londrina-solid-latin-300-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Londrina Solid",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/londrina-solid-latin-400-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Londrina Solid",
+							"fontStyle": "normal",
+							"fontWeight": "900",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/londrina-solid-latin-900-normal.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "expanded",
+					"name": "Readex Pro (expanded)",
+					"fontFamily": "\"Readex Pro\", system-ui, sans-serif"
+				},
+				{
+					"slug": "condensed",
+					"name": "Londrina Solid (condensed)",
+					"fontFamily": "\"Londrina Solid\", \"Readex Pro\", sans-serif"
+				},
+				{
+					"slug": "narrow",
+					"name": "Readex Pro (narrow)",
+					"fontFamily": "\"Readex Pro\", system-ui, sans-serif"
+				},
+				{
+					"slug": "monospace",
+					"name": "Monospace",
+					"fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace"
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|main"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|primary",
+			"fontWeight": "300",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|display",
+					"fontWeight": "900",
+					"lineHeight": "1.05",
+					"letterSpacing": "-0.005em"
+				}
+			},
+			"h1": {
+				"typography": {
+					"lineHeight": "1"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var:preset|color|main"
+				},
+				":hover": {
+					"color": {
+						"text": "var:preset|color|primary"
+					}
+				}
+			},
+			"button": {
+				"border": {
+					"radius": "2px",
+					"width": "0"
+				},
+				"color": {
+					"background": "var:preset|color|primary",
+					"text": "var:preset|color|bianco"
+				},
+				"spacing": {
+					"padding": {
+						"top": ".8em",
+						"right": "1.4em",
+						"bottom": ".8em",
+						"left": "1.4em"
+					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|primary",
+					"fontSize": "var:preset|font-size|small",
+					"fontWeight": "500"
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|sipario-scuro",
+						"text": "var:preset|color|bianco"
+					}
+				},
+				":focus": {
+					"color": {
+						"background": "var:preset|color|sipario-scuro",
+						"text": "var:preset|color|bianco"
+					}
+				}
+			},
+			"caption": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-small"
+				},
+				"color": {
+					"text": "var:preset|color|secondary"
+				}
+			}
+		},
+		"blocks": {
+			"core/button": {
+				"variations": {
+					"outline": {
+						"border": {
+							"width": "1.5px",
+							"color": "var:preset|color|main",
+							"style": "solid",
+							"radius": "2px"
+						},
+						"color": {
+							"background": "transparent",
+							"text": "var:preset|color|main"
+						}
+					}
+				}
+			},
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|display",
+					"fontWeight": "900"
+				}
+			},
+			"core/navigation": {
+				"typography": {
+					"fontWeight": "400"
+				}
+			},
+			"core/quote": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|display",
+					"fontWeight": "400"
+				}
+			}
+		}
+	}
+}
