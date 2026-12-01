@@ -38,7 +38,7 @@
 			<h3 class="wp-block-heading amis-anima-titolo">Teàter Studio</h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph {"className":"amis-anima-testo"} -->
-			<p class="amis-anima-testo"><?php esc_html_e( 'Facciamo teatro senza essere professionisti, per il gusto di andare in scena. Scegliamo i testi, proviamo insieme, costruiamo le scene e portiamo sul palco i nostri spettacoli.', 'amis-teater' ); ?></p>
+			<p class="amis-anima-testo"><?php esc_html_e( 'Il teatro è il più bel gioco che conosciamo, e per questo lo facciamo sul serio. Scegliamo o scriviamo i testi, proviamo insieme, costruiamo le scene e, infine, portiamo sul palco i nostri spettacoli.', 'amis-teater' ); ?></p>
 			<!-- /wp:paragraph -->
 			<!-- wp:paragraph {"className":"amis-link-freccia"} -->
 			<p class="amis-link-freccia"><a href="<?php echo esc_url( home_url( '/chi-siamo/' ) ); ?>"><?php esc_html_e( 'Scopri la compagnia', 'amis-teater' ); ?> →</a></p>
