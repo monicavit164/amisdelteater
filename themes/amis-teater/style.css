@@ -4,7 +4,7 @@ Theme URI:         https://www.amisdelteater.org
 Description:       Tema figlio di Ollie per l'associazione culturale Amis del Teàter: sfondi sabbia, accento rosso sipario, titoli in Londrina Solid e testi in Readex Pro.
 Author:            Amis del Teàter
 Template:          ollie
-Version:           1.0.0
+Version:           1.1.0
 Requires at least: 6.6
 Requires PHP:      7.4
 License:           GNU General Public License v2 or later
@@ -54,4 +54,439 @@ a {
 .amis-logo-piede img {
 	height: 72px;
 	width: auto;
+}
+
+/* ==========================================================================
+   Menu
+   ========================================================================== */
+
+.amis-menu .amis-menu-cta > a,
+.amis-menu .amis-menu-cta .wp-block-navigation-item__content {
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--bianco) !important;
+	padding: 0.55em 1em;
+	border-radius: 2px;
+	text-decoration: none;
+}
+
+.amis-menu .amis-menu-cta > a:hover,
+.amis-menu .amis-menu-cta .wp-block-navigation-item__content:hover {
+	background: var(--wp--preset--color--sipario-scuro);
+}
+
+/* ==========================================================================
+   Home: il sipario con la luna che scende sul logo
+   ========================================================================== */
+
+.home .wp-site-blocks {
+	position: relative;
+}
+
+.home .wp-site-blocks > * {
+	margin-block-start: 0;
+}
+
+/* intestazione trasparente sopra il sipario */
+.amis-testata-sipario-wrap {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 5;
+}
+
+.amis-testata-sipario .wp-block-navigation,
+.amis-testata-sipario .wp-block-navigation__responsive-container-open {
+	color: var(--wp--preset--color--carta);
+}
+
+.amis-testata-sipario .amis-menu .amis-menu-cta > a,
+.amis-testata-sipario .amis-menu .amis-menu-cta .wp-block-navigation-item__content {
+	background: var(--wp--preset--color--carta);
+	color: var(--wp--preset--color--primary) !important;
+}
+
+.amis-testata-sipario .amis-menu .amis-menu-cta .wp-block-navigation-item__content:hover {
+	background: var(--wp--preset--color--luna);
+	color: var(--wp--preset--color--palco) !important;
+}
+
+/* pulsante del menu su telefono: solo l'icona color carta, senza fondo */
+.amis-testata-sipario .wp-block-navigation__responsive-container-open:not(:hover) {
+	background: transparent;
+}
+
+/* nel menu aperto su telefono i colori tornano quelli normali */
+.amis-testata-sipario .wp-block-navigation__responsive-container.is-menu-open {
+	color: var(--wp--preset--color--main);
+}
+
+.amis-sipario {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	min-height: min(74vh, 680px);
+	display: flex;
+	flex-direction: column;
+	color: var(--wp--preset--color--carta);
+	background:
+		radial-gradient(ellipse 55% 60% at 50% 40%, rgba(255, 214, 140, 0.18), rgba(255, 214, 140, 0) 70%),
+		linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 85%, rgba(0, 0, 0, 0.18) 100%),
+		repeating-linear-gradient(90deg, #6e1717 0px, #a02c2c 28px, #b8403c 52px, #a02c2c 76px, #6e1717 110px);
+}
+
+.amis-sipario-centro {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 118px 16px 44px;
+}
+
+.amis-logo-hero {
+	position: relative;
+	margin: 0;
+	width: min(86vw, 860px);
+	line-height: 0;
+	filter: drop-shadow(0 10px 22px rgba(30, 5, 5, 0.35));
+}
+
+.amis-logo-hero > img {
+	width: 100%;
+	height: auto;
+}
+
+/* posizione esatta della luna nel logo ufficiale (misurata sul file) */
+.amis-luna-cala {
+	position: absolute;
+	left: 34.831%;
+	top: 42.738%;
+	width: 7.245%;
+	line-height: 0;
+	transform-origin: 23% -40%;
+}
+
+.amis-luna-cala img {
+	width: 100%;
+	height: auto;
+}
+
+/* il filo lungo che cala la luna dall'alto; sparisce quando la luna si aggancia al filo del logo */
+.amis-luna-cala::before {
+	content: "";
+	position: absolute;
+	left: 23%;
+	bottom: 99%;
+	width: 2px;
+	height: 120vh;
+	background: rgba(251, 243, 228, 0.85);
+	opacity: 0;
+}
+
+.amis-motto {
+	font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+	line-height: 1.05;
+	margin: clamp(26px, 4vw, 44px) 0 0;
+	max-width: 22ch;
+	color: var(--wp--preset--color--carta);
+	text-wrap: balance;
+	text-shadow: 0 4px 14px rgba(40, 6, 6, 0.3);
+}
+
+.amis-lead-hero {
+	max-width: 50ch;
+	margin: 16px auto 28px;
+	color: var(--wp--preset--color--carta);
+	font-size: clamp(1.02rem, 2vw, 1.2rem);
+	text-shadow: 0 2px 10px rgba(40, 6, 6, 0.45);
+}
+
+.amis-azioni-hero {
+	display: flex;
+	gap: 12px;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+.amis-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.8em 1.4em;
+	font-weight: 500;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1;
+	border-radius: 2px;
+	text-decoration: none;
+	transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.amis-btn:active {
+	transform: scale(0.98);
+}
+
+.amis-btn-crema {
+	background: var(--wp--preset--color--carta);
+	color: var(--wp--preset--color--primary);
+}
+
+.amis-btn-crema:hover {
+	background: var(--wp--preset--color--luna);
+	color: var(--wp--preset--color--palco);
+}
+
+.amis-btn-bordo-crema {
+	color: var(--wp--preset--color--carta);
+	box-shadow: inset 0 0 0 1.5px var(--wp--preset--color--carta);
+}
+
+.amis-btn-bordo-crema:hover {
+	background: var(--wp--preset--color--carta);
+	color: var(--wp--preset--color--primary);
+}
+
+/* la luna scende solo la prima volta che si apre la Home nella visita, e mai con "riduci movimento" */
+@media (prefers-reduced-motion: no-preference) {
+	.amis-luna-cala {
+		animation: amis-cala 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both, amis-dondola 2.4s ease-in-out 2.5s both;
+	}
+
+	.amis-luna-cala::before {
+		animation: amis-filo 3.6s ease 0s both;
+	}
+
+	.amis-motto,
+	.amis-lead-hero,
+	.amis-azioni-hero {
+		animation: amis-luce 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.amis-motto { animation-delay: 1.6s; }
+	.amis-lead-hero { animation-delay: 1.8s; }
+	.amis-azioni-hero { animation-delay: 2s; }
+}
+
+.luna-vista .amis-luna-cala,
+.luna-vista .amis-motto,
+.luna-vista .amis-lead-hero,
+.luna-vista .amis-azioni-hero {
+	animation: none !important;
+}
+
+.luna-vista .amis-luna-cala::before {
+	animation: none !important;
+	opacity: 0 !important;
+}
+
+/* toccando la luna, dondola di nuovo */
+@media (prefers-reduced-motion: no-preference) {
+	.amis-luna-cala.amis-dondola-ora {
+		animation: amis-dondola 2.4s ease-in-out both !important;
+	}
+}
+
+@keyframes amis-cala { from { transform: translateY(-110vh); } to { transform: translateY(0); } }
+@keyframes amis-dondola { 0% { rotate: 0deg; } 20% { rotate: 6deg; } 45% { rotate: -4deg; } 70% { rotate: 2deg; } 100% { rotate: 0deg; } }
+@keyframes amis-filo { 0% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes amis-luce { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 781px) {
+	.amis-sipario { min-height: 70vh; }
+	.amis-logo-hero { width: 92vw; }
+	.amis-sipario-centro { padding-top: 84px; }
+}
+
+/* ==========================================================================
+   Home: sezioni
+   ========================================================================== */
+
+.amis-sezione {
+	padding: clamp(3.5rem, 8vw, 6rem) var(--wp--preset--spacing--medium);
+	margin-block-start: 0 !important;
+}
+
+.amis-titolo-sezione {
+	font-size: clamp(2.4rem, 5vw, 3.4rem);
+}
+
+.amis-cosa .amis-titolo-sezione {
+	margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.amis-anima {
+	gap: clamp(24px, 5vw, 64px) !important;
+}
+
+.amis-anima + .amis-anima {
+	margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.amis-anima-titolo {
+	font-size: clamp(2rem, 4vw, 2.8rem);
+	margin: 0 0 12px;
+}
+
+.amis-anima-testo {
+	font-size: 1.12rem;
+	color: var(--wp--preset--color--secondary);
+	max-width: 42ch;
+}
+
+.amis-link-freccia a {
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.amis-link-freccia a:hover {
+	text-decoration: underline;
+}
+
+/* segnaposto delle foto: si sostituiscono con un blocco Immagine */
+.amis-foto {
+	position: relative;
+	aspect-ratio: 4 / 3;
+	display: flex;
+	align-items: flex-end;
+	padding: 10px 12px;
+}
+
+.amis-foto-didascalia,
+.amis-insta-post {
+	margin: 0;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.3;
+	color: rgba(255, 255, 255, 0.92);
+	background: rgba(29, 31, 37, 0.35);
+	padding: 4px 8px;
+	border-radius: 2px;
+}
+
+.amis-foto-studio { background: radial-gradient(circle at 30% 30%, rgba(255, 204, 0, 0.45), transparent 45%), linear-gradient(140deg, #6e1717, #a02c2c); }
+.amis-foto-porter { background: linear-gradient(140deg, #3b3a44, #6a6672); }
+.amis-foto-quartiere { background: linear-gradient(140deg, #7ccab9, #afe9dd); }
+
+/* prossimo appuntamento */
+.amis-prossimo-in {
+	gap: clamp(20px, 4vw, 48px) !important;
+}
+
+.amis-prossimo-data {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 1.4rem;
+	line-height: 0.9;
+	text-align: center;
+}
+
+.amis-prossimo-data strong {
+	display: block;
+	font-size: clamp(4rem, 9vw, 6rem);
+	font-weight: 900;
+	color: var(--wp--preset--color--primary);
+}
+
+.amis-prossimo-info {
+	flex: 1 1 280px;
+}
+
+.amis-prossimo-rassegna {
+	margin: 0 0 6px;
+	font-weight: 500;
+	color: var(--wp--preset--color--primary);
+}
+
+.amis-prossimo-titolo {
+	font-size: clamp(1.9rem, 4vw, 2.6rem);
+	margin: 0;
+}
+
+.amis-prossimo-dove {
+	margin: 6px 0 0;
+	color: var(--wp--preset--color--secondary);
+}
+
+/* entra in scena con noi */
+.amis-partecipa .amis-titolo-sezione {
+	color: var(--wp--preset--color--bianco);
+	margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.amis-partecipa-due {
+	max-width: 880px;
+	margin-inline: auto !important;
+	gap: 20px !important;
+}
+
+.amis-partecipa-box {
+	background: rgba(42, 13, 11, 0.22);
+	padding: 28px 28px 30px;
+}
+
+.amis-partecipa-box h3 {
+	font-size: 2rem;
+	margin: 0 0 8px;
+	color: var(--wp--preset--color--bianco);
+}
+
+.amis-partecipa-box p {
+	color: #f6dcd6;
+	margin: 0 0 20px;
+}
+
+.amis-btn-chiaro .wp-block-button__link {
+	background: var(--wp--preset--color--bianco);
+	color: var(--wp--preset--color--primary);
+}
+
+.amis-btn-chiaro .wp-block-button__link:hover {
+	background: var(--wp--preset--color--luna);
+	color: var(--wp--preset--color--palco);
+}
+
+.amis-btn-bordo-chiaro .wp-block-button__link {
+	background: transparent !important;
+	color: var(--wp--preset--color--bianco) !important;
+	border-color: var(--wp--preset--color--bianco) !important;
+}
+
+.amis-btn-bordo-chiaro .wp-block-button__link:hover {
+	background: var(--wp--preset--color--bianco) !important;
+	color: var(--wp--preset--color--primary) !important;
+}
+
+/* instagram (segnaposto finché non si collega il feed) */
+.amis-insta-testa {
+	margin-bottom: 24px;
+}
+
+.amis-insta-griglia {
+	display: grid !important;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 8px;
+}
+
+.amis-insta-post {
+	aspect-ratio: 1;
+	display: flex;
+	align-items: flex-end;
+	background-clip: padding-box;
+	margin: 0 !important;
+	border-radius: 0;
+	padding: 8px;
+	font-size: 11px;
+}
+
+.amis-insta-1 { background: linear-gradient(140deg, #8f2626, #a02c2c); }
+.amis-insta-2 { background: linear-gradient(140deg, #c7b5e3, #e3d7f4); }
+.amis-insta-3 { background: linear-gradient(140deg, #2a0d0b, #5a2a24); }
+.amis-insta-4 { background: linear-gradient(140deg, #f0b84a, #ffcc00); }
+.amis-insta-5 { background: linear-gradient(140deg, #7ccab9, #afe9dd); }
+.amis-insta-6 { background: linear-gradient(140deg, #6a6672, #9a96a2); }
+
+/* nella riga centrale il testo viene prima nel codice (foto a destra); su telefono la foto torna sopra */
+@media (max-width: 781px) {
+	.amis-anima-inversa { flex-direction: column-reverse; }
+	.amis-insta-griglia { grid-template-columns: repeat(3, 1fr); }
 }

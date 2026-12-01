@@ -209,7 +209,7 @@
 		},
 		"typography": {
 			"fontFamily": "var:preset|font-family|primary",
-			"fontWeight": "300",
+			"fontWeight": "400",
 			"lineHeight": "1.6"
 		},
 		"elements": {
@@ -315,5 +315,23 @@
 				}
 			}
 		}
-	}
+	},
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Intestazione",
+			"area": "header"
+		},
+		{
+			"name": "header-sipario",
+			"title": "Intestazione sul sipario (Home)",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Piè di pagina",
+			"area": "footer"
+		}
+	],
+	"customTemplates": []
 }

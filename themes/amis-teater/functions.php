@@ -30,3 +30,31 @@ function amis_teater_editor_styles(): void {
 	add_editor_style( 'style.css' );
 }
 add_action( 'after_setup_theme', 'amis_teater_editor_styles' );
+
+/**
+ * Home: la luna scende solo la prima volta che si apre la Home nella visita.
+ * Lo script sta nell'<head>, prima che la pagina si disegni, così dalle volte
+ * successive la luna è già al suo posto senza scatti.
+ */
+function amis_teater_luna_head(): void {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	wp_print_inline_script_tag(
+		"try{if(sessionStorage.getItem('amis-luna')){document.documentElement.classList.add('luna-vista');}else{sessionStorage.setItem('amis-luna','1');}}catch(e){}"
+	);
+}
+add_action( 'wp_head', 'amis_teater_luna_head', 1 );
+
+/**
+ * Home: toccando la luna, dondola di nuovo (solo se non è attivo "riduci movimento").
+ */
+function amis_teater_luna_footer(): void {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	wp_print_inline_script_tag(
+		"(function(){var l=document.querySelector('.amis-luna-cala');if(!l||!window.matchMedia('(prefers-reduced-motion: no-preference)').matches){return;}l.style.cursor='pointer';l.addEventListener('click',function(){l.classList.remove('amis-dondola-ora');void l.offsetWidth;l.classList.add('amis-dondola-ora');});})();"
+	);
+}
+add_action( 'wp_footer', 'amis_teater_luna_footer' );
