@@ -22,7 +22,7 @@ Il token del link è generato all'attivazione e vive solo nel database del sito:
 
 ## Cache
 
-Le pagine viste da chi ha fatto l'accesso o ha il link di anteprima vengono servite con `Cache-Control: no-store, private`, `X-Accel-Expires: 0` e `DONOTCACHEPAGE`, così non possono finire nella cache pubblica. Dopo aver aperto o chiuso il sipario, svuotare la cache di Aruba HiSpeed Cache.
+Le pagine viste da chi ha fatto l'accesso o ha il link di anteprima vengono servite con `Cache-Control: no-store, private`, `X-Accel-Expires: 0` e `DONOTCACHEPAGE`, così non possono finire nella cache pubblica. Dalla versione 1.0.1 anche la pagina Coming soon esce senza cache: la cache di Aruba non riconosce il cookie di anteprima e, se il sipario era in cache, lo serviva anche a chi aveva aperto il link segreto. Dopo aver aperto o chiuso il sipario, svuotare la cache di Aruba HiSpeed Cache.
 
 ## Struttura
 

@@ -125,6 +125,9 @@ function amis_cs_template_redirect(): void {
 	}
 
 	// 3. Tutti gli altri: pagina "Coming soon".
+	// Anche il sipario non va in cache: la cache di Aruba non riconosce il cookie di anteprima
+	// e servirebbe il sipario salvato anche a chi ha aperto il link segreto.
+	amis_cs_no_cache();
 	status_header( 200 );
 	header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
 	if ( ! is_front_page() ) {
