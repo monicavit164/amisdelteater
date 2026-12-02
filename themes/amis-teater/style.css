@@ -4,7 +4,7 @@ Theme URI:         https://www.amisdelteater.org
 Description:       Tema figlio di Ollie per l'associazione culturale Amis del Teàter: sfondi sabbia, accento rosso sipario, titoli in Londrina Solid e testi in Readex Pro.
 Author:            Amis del Teàter
 Template:          ollie
-Version:           1.1.1
+Version:           1.2.0
 Requires at least: 6.6
 Requires PHP:      7.4
 License:           GNU General Public License v2 or later
@@ -489,4 +489,175 @@ a {
 @media (max-width: 781px) {
 	.amis-anima-inversa { flex-direction: column-reverse; }
 	.amis-insta-griglia { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ==========================================================================
+   Piè di pagina: contatti con icone, sede e mappa statica
+   ========================================================================== */
+
+.amis-piede-in {
+	display: grid;
+	gap: 40px;
+	grid-template-columns: 1fr 1fr 1.05fr;
+}
+
+.amis-piede-in > * {
+	margin-block-start: 0 !important;
+}
+
+.amis-piede-motto {
+	margin: 16px 0 0;
+	color: #d9c7bd;
+	font-size: 15px;
+	max-width: 30ch;
+}
+
+.amis-piede-titolo {
+	margin: 4px 0 14px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #d9c7bd;
+}
+
+.amis-contatti {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 12px;
+	font-size: 15.5px;
+}
+
+.amis-contatti li {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+}
+
+.amis-contatti a {
+	text-decoration: none;
+}
+
+.amis-contatti svg {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin-top: 3px;
+	fill: none;
+	stroke: var(--wp--preset--color--luna);
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.amis-contatti svg circle[r=".6"] {
+	fill: var(--wp--preset--color--luna);
+}
+
+.amis-contatti small {
+	display: block;
+	margin-top: 2px;
+	color: #d9c7bd;
+	font-size: 13.5px;
+	line-height: 1.45;
+}
+
+.amis-contatti small a {
+	white-space: nowrap;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	text-decoration-color: rgba(251, 243, 228, 0.4);
+}
+
+.amis-mappa {
+	display: block;
+	position: relative;
+	aspect-ratio: 520 / 318;
+	overflow: hidden;
+	background: #3a2522;
+	outline: 1px solid rgba(251, 243, 228, 0.12);
+}
+
+.amis-mappa img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.amis-mappa-pin {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 30px;
+	height: 40px;
+	transform: translate(-50%, -100%);
+	filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.amis-mappa-apri {
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	background: var(--wp--preset--color--carta);
+	color: var(--wp--preset--color--primary);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	padding: 7px 10px;
+	border-radius: 2px;
+	transition: background-color 0.3s, color 0.3s;
+}
+
+.amis-mappa:hover .amis-mappa-apri,
+.amis-mappa:focus-visible .amis-mappa-apri {
+	background: var(--wp--preset--color--luna);
+	color: var(--wp--preset--color--palco);
+}
+
+.amis-mappa-credito {
+	margin: 6px 0 0;
+	font-size: 11.5px;
+	color: #a8968c;
+}
+
+.amis-piede .amis-mappa-credito a {
+	color: #a8968c;
+	text-decoration: underline;
+}
+
+.amis-piede-fondo {
+	padding-top: 18px;
+	border-top: 1px solid rgba(251, 243, 228, 0.15);
+	font-size: 13.5px;
+	color: #c9b8ae;
+}
+
+.amis-piede-fondo p {
+	margin: 0;
+}
+
+@media (max-width: 860px) {
+	.amis-piede-in { grid-template-columns: 1fr 1fr; }
+	.amis-piede-col-mappa { grid-column: 1 / -1; max-width: 520px; }
+}
+
+@media (max-width: 600px) {
+	.amis-piede-in { grid-template-columns: 1fr; gap: 32px; }
+	.amis-logo-piede img { height: 60px; }
+}
+
+.amis-piede .screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
 }
