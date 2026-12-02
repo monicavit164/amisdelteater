@@ -8,12 +8,12 @@
  * Inserter: true
  *
  * La mappa è un'unica immagine statica (assets/mappa-sede.webp, da OpenStreetMap):
- * niente script né cookie di terzi. Al clic apre la scheda della sede (Macró Maudit Teàter) su Google Maps.
+ * niente script né cookie di terzi. Al clic apre la scheda della sede su Google Maps.
  *
  * @package Amis_Teater
  */
 
-$amis_maps  = 'https://maps.app.goo.gl/5VjBUvB6UaMkeD5f6'; // Scheda della sede su Google Maps (Macró Maudit Teàter): Amis del Teàter non ha una scheda propria.
+$amis_maps  = 'https://maps.app.goo.gl/BBgcbCASU8HKnLneA'; // Scheda della sede su Google Maps (link scelto dall'utente il 02/12/2026).
 $amis_mappa = get_theme_file_uri( 'assets/mappa-sede.webp' );
 ?>
 <!-- wp:group {"metadata":{"name":"Piè di pagina"},"align":"full","className":"amis-piede","style":{"spacing":{"padding":{"top":"var:preset|spacing|x-large","bottom":"var:preset|spacing|large","right":"var:preset|spacing|medium","left":"var:preset|spacing|medium"},"margin":{"top":"0"},"blockGap":"var:preset|spacing|large"},"elements":{"link":{"color":{"text":"var:preset|color|carta"},":hover":{"color":{"text":"var:preset|color|luna"}}}}},"backgroundColor":"palco","textColor":"carta","layout":{"type":"constrained"}} -->

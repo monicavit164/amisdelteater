@@ -78,3 +78,58 @@ function amis_teater_immagini_webp( array $formats ): array {
 	return $formats;
 }
 add_filter( 'image_editor_output_format', 'amis_teater_immagini_webp', 20 ); // dopo la regola di WordPress per HEIC.
+
+/**
+ * Stile "Passe-partout" per il blocco Immagine: bordo color carta e ombra morbida,
+ * come una stampa fotografica. Si sceglie dall'editor (Stili del blocco Immagine).
+ */
+function amis_teater_stili_blocchi(): void {
+	register_block_style(
+		'core/image',
+		array(
+			'name'  => 'passepartout',
+			'label' => __( 'Passe-partout', 'amis-teater' ),
+		)
+	);
+}
+add_action( 'init', 'amis_teater_stili_blocchi' );
+
+/**
+ * Immagini dentro una colonna: dice al browser quanto è larga davvero la foto,
+ * così scarica la versione giusta (es. 1024 px) invece di quella da 2048.
+ * 1) la colonna segna le sue immagini con la propria larghezza (data-amis-col);
+ * 2) quando WordPress aggiunge srcset/sizes, sostituiamo sizes con la misura reale.
+ *
+ * @param string $html  HTML della colonna.
+ * @param array  $block Dati del blocco.
+ * @return string
+ */
+function amis_teater_segna_colonne( string $html, array $block ): string {
+	$larghezza = (string) ( $block['attrs']['width'] ?? '' );
+	if ( ! str_ends_with( $larghezza, '%' ) || ! str_contains( $html, '<img' ) ) {
+		return $html;
+	}
+	$quota = (float) $larghezza / 100;
+	if ( $quota <= 0 || $quota > 1 ) {
+		return $html;
+	}
+	return str_replace( '<img ', '<img data-amis-col="' . esc_attr( (string) round( $quota, 3 ) ) . '" ', $html );
+}
+add_filter( 'render_block_core/column', 'amis_teater_segna_colonne', 10, 2 );
+
+/**
+ * @param string $img     Tag img già completo di srcset/sizes.
+ * @return string
+ */
+function amis_teater_sizes_colonne( string $img ): string {
+	if ( ! preg_match( '/\sdata-amis-col="([0-9.]+)"/', $img, $m ) ) {
+		return $img;
+	}
+	$img   = str_replace( $m[0], '', $img );
+	$sizes = '(max-width: 781px) 92vw, calc((min(100vw, 1040px) - 64px) * ' . $m[1] . ')';
+	if ( str_contains( $img, ' sizes="' ) ) {
+		$img = preg_replace( '/\ssizes="[^"]*"/', ' sizes="' . esc_attr( $sizes ) . '"', $img );
+	}
+	return $img;
+}
+add_filter( 'wp_content_img_tag', 'amis_teater_sizes_colonne', 20 );
