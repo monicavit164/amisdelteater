@@ -60,7 +60,7 @@ function amis_teater_luna_footer(): void {
 add_action( 'wp_footer', 'amis_teater_luna_footer' );
 
 /**
- * Immagini più leggere: le versioni ridimensionate delle foto JPEG e PNG
+ * Immagini più leggere: le versioni ridimensionate delle foto JPEG, PNG e HEIC
  * caricate nella Libreria media vengono salvate in WebP.
  * L'originale caricato resta com'è. Se il server non sa scrivere WebP,
  * WordPress continua da solo a usare il formato originale.
@@ -71,6 +71,10 @@ add_action( 'wp_footer', 'amis_teater_luna_footer' );
 function amis_teater_immagini_webp( array $formats ): array {
 	$formats['image/jpeg'] = 'image/webp';
 	$formats['image/png']  = 'image/webp';
+	// Foto dell'iPhone (HEIC/HEIF): WordPress di suo le convertirebbe in JPEG.
+	foreach ( array( 'image/heic', 'image/heif', 'image/heic-sequence', 'image/heif-sequence' ) as $amis_mime ) {
+		$formats[ $amis_mime ] = 'image/webp';
+	}
 	return $formats;
 }
-add_filter( 'image_editor_output_format', 'amis_teater_immagini_webp' );
+add_filter( 'image_editor_output_format', 'amis_teater_immagini_webp', 20 ); // dopo la regola di WordPress per HEIC.
