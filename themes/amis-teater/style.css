@@ -4,7 +4,7 @@ Theme URI:         https://www.amisdelteater.org
 Description:       Tema figlio di Ollie per l'associazione culturale Amis del Teàter: sfondi sabbia, accento rosso sipario, titoli in Londrina Solid e testi in Readex Pro.
 Author:            Amis del Teàter
 Template:          ollie
-Version:           1.4.0
+Version:           1.4.1
 Requires at least: 6.6
 Requires PHP:      7.4
 License:           GNU General Public License v2 or later
@@ -768,4 +768,28 @@ a {
 
 @media (max-width: 781px) {
 	.wp-block-image.is-style-passepartout { padding: 7px; }
+}
+
+/* ==========================================================================
+   Foto panoramica a tutta larghezza (blocco Immagine, classe "amis-pano")
+   ========================================================================== */
+
+.wp-block-image.amis-pano {
+	margin-block: 0 !important;
+	line-height: 0;
+	background: #000;
+}
+
+.wp-block-image.amis-pano img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* sul telefono la foto, molto larga, si ritaglia ai lati per non diventare una striscia */
+@media (max-width: 781px) {
+	.wp-block-image.amis-pano img {
+		aspect-ratio: 16 / 8;
+		object-fit: cover;
+	}
 }
