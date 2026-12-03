@@ -333,5 +333,11 @@
 			"area": "footer"
 		}
 	],
-	"customTemplates": []
+	"customTemplates": [
+		{
+			"name": "page-senza-titolo",
+			"title": "Pagina senza titolo",
+			"postTypes": [ "page" ]
+		}
+	]
 }
