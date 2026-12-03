@@ -4,7 +4,7 @@ Theme URI:         https://www.amisdelteater.org
 Description:       Tema figlio di Ollie per l'associazione culturale Amis del Teàter: sfondi sabbia, accento rosso sipario, titoli in Londrina Solid e testi in Readex Pro.
 Author:            Amis del Teàter
 Template:          ollie
-Version:           1.4.2
+Version:           1.5.0
 Requires at least: 6.6
 Requires PHP:      7.4
 License:           GNU General Public License v2 or later
@@ -798,4 +798,54 @@ a {
 		aspect-ratio: 16 / 8;
 		object-fit: cover;
 	}
+}
+
+/* ==========================================================================
+   Home, "Cosa facciamo": linea di volo con aeroplanino (assets/js/volo.js)
+   ========================================================================== */
+
+.amis-volo {
+	position: relative;
+}
+
+.amis-volo .amis-anima > .wp-block-column,
+.amis-volo .amis-titolo-sezione {
+	position: relative;
+	z-index: 2;
+}
+
+.volo-svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none !important; /* il layout "constrained" di WordPress lo limiterebbe a 740 px */
+	margin: 0 !important;
+	pointer-events: none;
+	overflow: visible;
+	z-index: 1;
+}
+
+.volo-sopra {
+	z-index: 3;
+}
+
+.volo-scia {
+	fill: none;
+	stroke: var(--wp--preset--color--primary);
+	stroke-width: 2;
+	stroke-dasharray: 9 7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.volo-aereo polygon {
+	stroke: var(--wp--preset--color--primary);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+
+.volo-aereo line {
+	stroke: var(--wp--preset--color--primary);
+	stroke-width: 1.2;
 }

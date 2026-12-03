@@ -133,3 +133,23 @@ function amis_teater_sizes_colonne( string $img ): string {
 	return $img;
 }
 add_filter( 'wp_content_img_tag', 'amis_teater_sizes_colonne', 20 );
+
+/**
+ * Home: linea di volo tratteggiata dietro le foto di "Cosa facciamo" (circa 2 KB, solo in Home).
+ */
+function amis_teater_linea_volo(): void {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	wp_enqueue_script(
+		'amis-volo',
+		get_stylesheet_directory_uri() . '/assets/js/volo.js',
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'amis_teater_linea_volo' );
