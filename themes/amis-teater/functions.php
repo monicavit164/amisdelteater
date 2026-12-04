@@ -153,3 +153,21 @@ function amis_teater_linea_volo(): void {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'amis_teater_linea_volo' );
+
+/**
+ * Menu fisso in tutte le pagine (circa 1 KB): barra che si abbassa scorrendo,
+ * in Home diventa chiara dopo il sipario, sul telefono si nasconde scorrendo verso il basso.
+ */
+function amis_teater_menu_fisso(): void {
+	wp_enqueue_script(
+		'amis-testata',
+		get_stylesheet_directory_uri() . '/assets/js/testata.js',
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'amis_teater_menu_fisso' );
