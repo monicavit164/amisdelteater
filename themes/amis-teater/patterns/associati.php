@@ -8,7 +8,7 @@
  * Inserter: true
  *
  * Prototipo approvato: prototipi/associati-v3.html (03/12/2026).
- * I link "Scopri le convenzioni" e PDF dello statuto sono da completare dall'editor.
+ * Il link al PDF dello statuto è da completare dall’editor ("Scopri le convenzioni" → /convenzioni/ dal tema 1.9.0).
  *
  * @package Amis_Teater
  */
@@ -104,7 +104,7 @@ $amis_logo = get_theme_file_uri( 'assets/logo/amis-logo-oriz-bianco-piede.webp' 
 				<!-- wp:buttons -->
 				<div class="wp-block-buttons">
 					<!-- wp:button -->
-					<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Scopri le convenzioni', 'amis-teater' ); ?></a></div>
+					<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/convenzioni/"><?php esc_html_e( 'Scopri le convenzioni', 'amis-teater' ); ?></a></div>
 					<!-- /wp:button -->
 				</div>
 				<!-- /wp:buttons -->

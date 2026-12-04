@@ -4,7 +4,7 @@ Theme URI:         https://www.amisdelteater.org
 Description:       Tema figlio di Ollie per l'associazione culturale Amis del Teàter: sfondi sabbia, accento rosso sipario, titoli in Londrina Solid e testi in Readex Pro.
 Author:            Amis del Teàter
 Template:          ollie
-Version:           1.8.0
+Version:           1.9.0
 Requires at least: 6.6
 Requires PHP:      7.4
 License:           GNU General Public License v2 or later
@@ -1575,4 +1575,93 @@ html {
 @media (prefers-reduced-motion: reduce) {
 	.amis-via { transition: none; }
 	.amis-via:hover { transform: none; }
+}
+
+/* ==========================================================================
+   Pagina Convenzioni (tema 1.9.0, prototipo prototipi/convenzioni.html)
+   ========================================================================== */
+
+/* pagina bianca: i loghi (spesso su fondo bianco) diventano parte della pagina */
+body:has(.amis-conv-loghi),
+body:has(.amis-conv-loghi) .amis-barra {
+	background-color: #fff !important;
+}
+
+.amis-conv-apertura {
+	padding-bottom: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.amis-conv-grigio {
+	color: var(--wp--preset--color--secondary);
+}
+
+.amis-conv-sezione {
+	padding-top: 0;
+}
+
+.amis-conv-conta {
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--wp--preset--color--secondary);
+	margin: 0 0 16px !important;
+}
+
+.amis-conv-loghi {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 8px 24px;
+}
+
+.amis-conv-loghi > .wp-block-image {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 128px;
+	margin: 0 !important;
+}
+
+.amis-conv-loghi > .wp-block-image a {
+	display: block;
+	max-width: 100%;
+	transition: transform .2s;
+}
+
+.amis-conv-loghi > .wp-block-image a:hover {
+	transform: scale(1.06);
+}
+
+.amis-conv-loghi > .wp-block-image img {
+	display: block;
+	max-width: 100%;
+	max-height: 110px;
+	height: auto;
+	object-fit: contain;
+}
+
+@media (max-width: 860px) {
+	.amis-conv-loghi { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 480px) {
+	.amis-conv-loghi { grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+	.amis-conv-loghi > .wp-block-image { height: 104px; }
+	.amis-conv-loghi > .wp-block-image a { max-width: 80%; }
+}
+
+.amis-conv-invito {
+	padding: clamp(2.5rem, 5vw, 3.5rem) var(--wp--preset--spacing--medium);
+	margin-block-start: 0 !important;
+}
+
+.amis-conv-invito-testo {
+	font-family: var(--wp--preset--font-family--display);
+	font-weight: 900;
+	font-size: clamp(1.6rem, 3vw, 2rem);
+	line-height: 1.1;
+	margin: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.amis-conv-loghi > .wp-block-image a { transition: none; }
+	.amis-conv-loghi > .wp-block-image a:hover { transform: none; }
 }
