@@ -4,7 +4,7 @@ Theme URI:         https://www.amisdelteater.org
 Description:       Tema figlio di Ollie per l'associazione culturale Amis del Teàter: sfondi sabbia, accento rosso sipario, titoli in Londrina Solid e testi in Readex Pro.
 Author:            Amis del Teàter
 Template:          ollie
-Version:           1.7.1
+Version:           1.8.0
 Requires at least: 6.6
 Requires PHP:      7.4
 License:           GNU General Public License v2 or later
@@ -1252,4 +1252,327 @@ html {
 		transition: none !important;
 		animation: none !important;
 	}
+}
+
+/* ==========================================================================
+   Pagina Sostienici – Teatro sospeso (tema 1.8.0, prototipo prototipi/sostienici-v3.html)
+   ========================================================================== */
+
+.amis-sost-lead {
+	font-size: clamp(1.1rem, 1.6vw, 1.22rem);
+	max-width: 60ch;
+	margin: 22px 0 0 !important;
+}
+
+.amis-sost-lead + .amis-sost-lead {
+	margin-top: 14px !important;
+}
+
+.amis-sost-lead a {
+	color: var(--wp--preset--color--primary);
+	font-weight: 500;
+}
+
+.amis-sost-sospeso {
+	color: var(--wp--preset--color--secondary);
+	font-style: italic;
+}
+
+.amis-sost-testo {
+	color: var(--wp--preset--color--secondary);
+	max-width: 56ch;
+	margin: 0 0 14px !important;
+}
+
+.amis-sost-testo a {
+	color: var(--wp--preset--color--primary);
+	font-weight: 500;
+}
+
+.amis-sost-h2-stretto {
+	margin-bottom: 14px !important;
+}
+
+.amis-sost-sotto {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 1.5rem;
+	line-height: 1.1;
+	margin: -4px 0 16px !important;
+}
+
+/* I tre modi per sostenerci: schede con icona, tutta la scheda è cliccabile */
+.amis-vie {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+	margin-top: 40px !important;
+}
+
+.amis-via {
+	position: relative;
+	display: grid;
+	grid-template-columns: 52px 1fr;
+	column-gap: 16px;
+	align-content: start;
+	background: var(--wp--preset--color--carta);
+	padding: 20px;
+	margin: 0 !important;
+	box-shadow: 0 1px 2px rgba(42, 13, 11, .06), 0 8px 20px -12px rgba(42, 13, 11, .22);
+	transition: transform .15s, box-shadow .15s;
+}
+
+.amis-via:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 1px 2px rgba(42, 13, 11, .08), 0 14px 26px -12px rgba(42, 13, 11, .3);
+}
+
+.amis-via::before {
+	content: "";
+	grid-row: 1 / span 2;
+	width: 52px;
+	height: 52px;
+	background-color: var(--wp--preset--color--primary);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 28px;
+}
+
+.amis-via > * {
+	grid-column: 2;
+	margin: 0 !important;
+}
+
+.amis-via h3 {
+	font-size: 1.5rem;
+	line-height: 1.1;
+}
+
+.amis-via h3 a {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	color: var(--wp--preset--color--main);
+	text-decoration: none;
+}
+
+.amis-via h3 a::after {
+	content: "↓";
+	font: 500 16px var(--wp--preset--font-family--primary);
+	color: var(--wp--preset--color--primary);
+}
+
+/* il link copre tutta la scheda */
+.amis-via h3 a::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.amis-via p {
+	color: var(--wp--preset--color--secondary);
+	font-size: 15px;
+	margin-top: 4px !important;
+}
+
+.amis-via-dona::before {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbf3e4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'/%3E%3C/svg%3E");
+}
+
+.amis-via-adotta::before {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbf3e4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20h18'/%3E%3Cpath d='M5 20V8l7-4 7 4v12'/%3E%3Cpath d='M9 20v-5a3 3 0 0 1 6 0v5'/%3E%3Cpath d='M9 10h.01M15 10h.01'/%3E%3C/svg%3E");
+}
+
+.amis-via-gadget::before {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbf3e4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h16v10H4z'/%3E%3Cpath d='M3 7h18v3H3z'/%3E%3Cpath d='M12 7v13'/%3E%3Cpath d='M12 7c-2-3.5-6-3-5-.5.6 1.5 5 .5 5 .5zM12 7c2-3.5 6-3 5-.5-.6 1.5-5 .5-5 .5z'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 860px) {
+	.amis-vie { grid-template-columns: 1fr; }
+}
+
+/* Donazione: riquadro di carta con bonifico e PayPal */
+.amis-dona {
+	background: var(--wp--preset--color--carta);
+	gap: 0 !important;
+	margin-top: 8px !important;
+	box-shadow: 0 1px 2px rgba(42, 13, 11, .06), 0 10px 24px -12px rgba(42, 13, 11, .22);
+}
+
+.amis-dona > .wp-block-column {
+	padding: clamp(22px, 3vw, 32px);
+}
+
+.amis-dona > .wp-block-column > * {
+	margin: 0 !important;
+}
+
+.amis-dona h3 {
+	font-size: 1.7rem;
+	margin-bottom: 12px !important;
+}
+
+.amis-etichetta {
+	font-size: 12px;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+	color: var(--wp--preset--color--secondary);
+	margin-top: 12px !important;
+}
+
+.amis-valore {
+	font-weight: 500;
+	margin-top: 2px !important;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	word-break: break-word;
+}
+
+.amis-copia {
+	font: 500 13px var(--wp--preset--font-family--primary);
+	color: var(--wp--preset--color--main);
+	border: 1px solid var(--wp--preset--color--border-light);
+	background: #fff;
+	padding: 3px 9px;
+	cursor: pointer;
+}
+
+.amis-copia:hover {
+	border-color: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--primary);
+}
+
+.amis-dona-nota {
+	font-size: 14px;
+	color: var(--wp--preset--color--secondary);
+	margin-top: 4px !important;
+}
+
+.amis-dona-paypal {
+	border-left: 1px dashed var(--wp--preset--color--border-light);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.amis-qr {
+	margin: 4px 0 10px !important;
+}
+
+.amis-qr img {
+	display: block;
+	width: 150px !important;
+	height: 150px !important;
+	object-fit: contain;
+	background: #fff;
+	border: 1px solid var(--wp--preset--color--border-light);
+	padding: 8px;
+}
+
+.amis-dona-link {
+	font-size: 14px;
+	color: var(--wp--preset--color--secondary);
+	margin-top: 14px !important;
+}
+
+.amis-dona-link a {
+	color: var(--wp--preset--color--primary);
+	font-weight: 500;
+}
+
+@media (max-width: 781px) {
+	.amis-dona-paypal {
+		border-left: 0;
+		border-top: 1px dashed var(--wp--preset--color--border-light);
+	}
+}
+
+/* Gadget: tre schede quadrate con foto su fondo bianco, nome e prezzo */
+.amis-gadget {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 260px));
+	gap: 20px;
+	margin-top: 8px !important;
+}
+
+.amis-gadget-scheda {
+	background: var(--wp--preset--color--carta);
+	margin: 0 !important;
+	box-shadow: 0 1px 2px rgba(42, 13, 11, .06), 0 8px 20px -10px rgba(42, 13, 11, .2);
+}
+
+.amis-gadget-scheda > * {
+	margin: 0 !important;
+}
+
+.amis-gadget-scheda .wp-block-image {
+	aspect-ratio: 1;
+	background: #fff;
+}
+
+.amis-gadget-scheda .wp-block-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	display: block;
+}
+
+.amis-gadget-info {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 10px;
+	padding: 16px 18px 18px;
+}
+
+.amis-gadget-info > * {
+	margin: 0 !important;
+}
+
+.amis-gadget-info h3 {
+	font-size: 1.45rem;
+	line-height: 1.1;
+}
+
+.amis-prezzo {
+	font-family: var(--wp--preset--font-family--display);
+	font-weight: 900;
+	font-size: 1.6rem;
+	line-height: 1;
+	color: var(--wp--preset--color--primary);
+	white-space: nowrap;
+}
+
+.amis-prenota {
+	color: var(--wp--preset--color--secondary);
+	margin: 24px 0 10px !important;
+}
+
+.amis-sost-gadget .amis-mail {
+	margin: 0 !important;
+}
+
+@media (max-width: 760px) {
+	.amis-gadget {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 12px;
+	}
+}
+
+@media (max-width: 480px) {
+	.amis-gadget-info {
+		flex-direction: column;
+		gap: 6px;
+		padding: 12px;
+	}
+
+	.amis-gadget-info h3 { font-size: 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.amis-via { transition: none; }
+	.amis-via:hover { transform: none; }
 }

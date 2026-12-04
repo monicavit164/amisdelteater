@@ -171,3 +171,24 @@ function amis_teater_menu_fisso(): void {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'amis_teater_menu_fisso' );
+
+/**
+ * Pagina Sostienici: pulsante "Copia" per IBAN e causale (meno di 1 KB),
+ * solo nelle pagine che hanno paragrafi con la classe amis-copiabile.
+ */
+function amis_teater_copia(): void {
+	if ( ! is_singular() || ! str_contains( (string) get_post_field( 'post_content' ), 'amis-copiabile' ) ) {
+		return;
+	}
+	wp_enqueue_script(
+		'amis-copia',
+		get_stylesheet_directory_uri() . '/assets/js/copia.js',
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'amis_teater_copia' );
