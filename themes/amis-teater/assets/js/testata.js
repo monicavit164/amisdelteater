@@ -2,8 +2,8 @@
  * Menu fisso (tema 1.7.0, prototipo prototipi/menu-fisso.html, variante B).
  *
  * - Appena si scorre la barra si abbassa (classe amis-ridotta).
- * - In Home, finché si è sul sipario la barra resta trasparente e senza logo;
- *   dopo il sipario diventa chiara e mostra il logo (classe amis-solida).
+ * - In Home il menu chiaro sta sul sipario e scorre via con lui; finito il sipario
+ *   la barra beige con il logo scende dall'alto e resta fissa (classe amis-solida).
  * - Sul telefono (menu a scomparsa, sotto i 980 px) scorrendo verso il basso
  *   la barra si nasconde e ricompare appena si torna un po' su (classe amis-via).
  *
@@ -28,7 +28,7 @@
 	function posiziona() {
 		var y = 40;
 		if ( sipario ) {
-			y = sipario.getBoundingClientRect().bottom + window.scrollY - barra.offsetHeight;
+			y = sipario.getBoundingClientRect().bottom + window.scrollY;
 		}
 		spia.style.top = Math.max( 1, Math.round( y ) ) + 'px';
 	}

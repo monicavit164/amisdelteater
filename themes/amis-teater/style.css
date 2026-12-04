@@ -4,7 +4,7 @@ Theme URI:         https://www.amisdelteater.org
 Description:       Tema figlio di Ollie per l'associazione culturale Amis del Teàter: sfondi sabbia, accento rosso sipario, titoli in Londrina Solid e testi in Readex Pro.
 Author:            Amis del Teàter
 Template:          ollie
-Version:           1.7.0
+Version:           1.7.1
 Requires at least: 6.6
 Requires PHP:      7.4
 License:           GNU General Public License v2 or later
@@ -1197,9 +1197,21 @@ a {
 	transform: translateY(calc(-100% - var(--amis-top)));
 }
 
-/* Home: sul sipario la barra è trasparente e senza logo; dopo il sipario diventa come nelle altre pagine */
-.amis-testata-sipario:not(.amis-solida) {
+/* Home (tema 1.7.1, prototipo prototipi/menu-fisso-v2.html, versione A): sul sipario il menu chiaro
+   sta in cima e scorre via con il tendone; finito il sipario la barra beige con il logo scende dall'alto */
+.amis-testata-sipario.amis-barra:not(.amis-solida) {
+	position: absolute;
+	top: 0;
 	background: transparent;
+}
+
+.amis-testata-sipario.amis-solida {
+	animation: amis-barra-scende 0.3s ease;
+}
+
+@keyframes amis-barra-scende {
+	from { transform: translateY(-100%); }
+	to { transform: none; }
 }
 
 .amis-testata-sipario:not(.amis-solida) .amis-logo {
@@ -1238,5 +1250,6 @@ html {
 	.amis-barra,
 	.amis-barra * {
 		transition: none !important;
+		animation: none !important;
 	}
 }
